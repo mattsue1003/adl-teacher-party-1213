@@ -799,7 +799,7 @@ const gRender=()=>{const np=Object.keys(G.P).length,n=QZ.length;let h='';
   h='<div class="gend"><div class="gpod">'+[1,0,2].map(i=>t[i]?'<div class="gp gp'+(i+1)+'"><span>'+esc(t[i][1].n)+'</span><strong>'+t[i][1].s+' 分</strong><b>'+(i+1)+'</b></div>':'<div></div>').join('')+'</div><div class="gside"><h3>最終成績</h3><div class="glist">'+rest.map(([id,p],i)=>'<div><b>'+(i+4)+'</b><span>'+esc(p.n)+'</span><strong>'+p.s+'</strong></div>').join('')+'</div><div class="gbt"><button class="gprim">前往頒獎</button><button class="gsec" id="gRs">開新的一局</button></div></div></div>';GE.innerHTML=h}
  const pb=GE.querySelector('.gprim');if(pb)pb.onclick=gNext;const rs=document.getElementById('gRs');if(rs)rs.onclick=()=>gReset(rs)};
 window.gameOpen=async()=>{if(gOpen)return;gOpen=true;let sv=null;try{sv=JSON.parse(localStorage.getItem(LSK))}catch(e){}
- if(sv&&sv.room&&!sv.done&&Date.now()-sv.ts<8*3600e3){G={room:sv.room,qi:sv.qi,ph:sv.qi>=0?'board':'lobby',P:sv.P||{},A:{},R:{},dur:20};G.R=gRes()}else gNew();
+ if(sv&&sv.room&&!sv.done&&Date.now()-sv.ts<8*3600e3){G={room:sv.room,qi:sv.qi,ph:sv.qi>=0?'board':'lobby',P:sv.P||{},A:{},R:{},dur:20};G.R=gRes()}else{gNew();gSave()}
  GE.innerHTML='<div class="gmsg">連線中…</div>';
  try{await Promise.all([ldS('https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js'),ldS('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js')])}catch(e){GE.innerHTML='<div class="gmsg">遊戲需要網路，請確認連線後重新整理。</div>';gOpen=false;return}
  gRender();gConn(0)};

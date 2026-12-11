@@ -765,13 +765,14 @@ const gState=()=>{const n=QZ.length;if(G.ph==='lobby')return{ph:'lobby'};
  if(G.ph==='q'){const q=QZ[G.qi];return{ph:'q',qi:G.qi,n,t:q.q,o:q.o,dur:G.dur,ts:G.t0}}
  if(G.ph==='end')return{ph:'end',n,r:G.R};
  return{ph:'rev',qi:G.qi,n,a:QZ[G.qi].a,o:QZ[G.qi].o,r:G.R}};
-const gSync=()=>{gPub('state',gState(),true);gPub('p',{ids:Object.fromEntries(Object.entries(G.P).map(([k,v])=>[k,v.n]))},true)};
+let gLast=0;const gSync=()=>{gLast=Date.now();gPub('state',{...gState(),now:Date.now()},true);gPub('p',{ids:Object.fromEntries(Object.entries(G.P).map(([k,v])=>[k,v.n]))},true)};
 const gNew=()=>{G={room:String(1000+Math.floor(Math.random()*9000)),qi:-1,ph:'lobby',P:{},A:{},R:{},dur:20}};
 const gConn=i=>{bi=i;const c=mqtt.connect(BROK[i],{clientId:'adlh'+Math.random().toString(36).slice(2,10),reconnectPeriod:3000,connectTimeout:6000,keepalive:30});mq=c;let ok=false;
  const to=setTimeout(()=>{if(!ok&&i+1<BROK.length){c.end(true);gConn(i+1)}},7000);
- c.on('connect',()=>{ok=true;clearTimeout(to);c.subscribe([gBase()+'join',gBase()+'ans'],{qos:1});gSync();GE.classList.remove('off');if(G.ph==='lobby')gRender()});
+ c.on('connect',()=>{ok=true;clearTimeout(to);c.subscribe([gBase()+'join',gBase()+'ans',gBase()+'hello'],{qos:1});gSync();GE.classList.remove('off');if(G.ph==='lobby')gRender()});
  c.on('close',()=>GE.classList.add('off'));
- c.on('message',(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch(e){return}if(!d||typeof d.id!=='string'||d.id.length>24)return;if(t.endsWith('/join'))gJoin(d);else gAns(d)})};
+ c.on('message',(t,m)=>{let d;try{d=JSON.parse(m.toString())}catch(e){return}if(!d||typeof d.id!=='string'||d.id.length>24)return;if(t.endsWith('/hello')){if(Date.now()-gLast>400)gSync()}else if(t.endsWith('/join'))gJoin(d);else gAns(d)})};
+setInterval(()=>{if(G&&mq&&mq.connected&&Date.now()-gLast>4000)gSync()},1000);
 const gJoin=d=>{const n=String(d.n||'').trim().slice(0,12);if(!n)return;if(!G.P[d.id]){if(Object.keys(G.P).length>=120)return;G.P[d.id]={n,s:0,tt:0}}else G.P[d.id].n=n;
  gPub('p',{ids:Object.fromEntries(Object.entries(G.P).map(([k,v])=>[k,v.n]))},true);gSave();if(G.ph==='lobby')gRender();else gCount()};
 const gCount=()=>{const e=GE.querySelector('.gcnt');if(e)e.textContent='已作答 '+Object.keys(G.A).length+' / '+Object.keys(G.P).length};
@@ -784,7 +785,7 @@ const gReveal=()=>{if(G.ph!=='q')return;clearInterval(gT);const q=QZ[G.qi],gain=
  G.R=gRes(gain);G.ph='rev';gRender();gSync();gSave()};
 const gEnd=()=>{G.ph='end';G.R=gRes();gRender();gSync();gSave();const r=gRank();['.p1','.p2','.p3'].forEach((c,i)=>{const e=document.querySelector('.podium '+c+' .pn');if(e&&r[i])e.textContent=r[i][1].n});setTimeout(()=>boom(GE),300)};
 const gNext=()=>{if(G.ph==='lobby'){if(Object.keys(G.P).length)gStartQ(0)}else if(G.ph==='rev'){G.ph='board';gRender()}else if(G.ph==='board'){G.qi+1<QZ.length?gStartQ(G.qi+1):gEnd()}else if(G.ph==='end'){go(S.indexOf(document.getElementById('sKahoot'))+1)}};
-const gReset=b=>{if(b.dataset.sure){clearInterval(gT);const old=G.room;gPub('state',{ph:'closed'},true);if(mq)mq.unsubscribe(['adlq/'+old+'/join','adlq/'+old+'/ans']);gNew();if(mq&&mq.connected)mq.subscribe([gBase()+'join',gBase()+'ans'],{qos:1});gSync();gSave();gRender()}else{b.dataset.sure=1;b.textContent='再按一次，清空重來';setTimeout(()=>{delete b.dataset.sure;b.textContent='開新的一局'},3000)}};
+const gReset=b=>{if(b.dataset.sure){clearInterval(gT);const old=G.room;gPub('state',{ph:'closed'},true);if(mq)mq.unsubscribe(['adlq/'+old+'/join','adlq/'+old+'/ans','adlq/'+old+'/hello']);gNew();if(mq&&mq.connected)mq.subscribe([gBase()+'join',gBase()+'ans',gBase()+'hello'],{qos:1});gSync();gSave();gRender()}else{b.dataset.sure=1;b.textContent='再按一次，清空重來';setTimeout(()=>{delete b.dataset.sure;b.textContent='開新的一局'},3000)}};
 const SHP=['A','B','C','D'];
 const gRender=()=>{const np=Object.keys(G.P).length,n=QZ.length;let h='';
  if(G.ph==='lobby'){const url=PLAY+'?r='+G.room+'&b='+bi;

@@ -58,7 +58,7 @@ const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SS=(k,v)=
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let id=LS('adlqId');if(!id){id='p'+Math.random().toString(36).slice(2,12);SS('adlqId',id)}
 let room=(qs.get('r')||LS('adlqRoom')||'').replace(/\D/g,'').slice(0,4),bi=+(qs.get('b')||0)%BROK.length,name=LS('adlqName')||'';
-let mq=null,st=null,joined=false,skew=0,jT=null,fT=null,tT=null,tries=0,lastQ=null;
+let hT=null,sig='',mq=null,st=null,joined=false,skew=0,jT=null,fT=null,tT=null,tries=0,lastQ=null;
 const sent=()=>{try{return JSON.parse(LS('adlqSent')||'{}')}catch(e){return{}}};
 const head=()=>'<div class="top"><div class="dots"><i></i><i></i><i></i></div><span>愛迪樂知識王</span><span class="me">'+esc(name)+'</span></div>';
 const view=(h,cls)=>{app.className=cls||'';app.innerHTML=head()+'<div class="main">'+h+'</div>'};
@@ -66,16 +66,16 @@ const form=msg=>{clearInterval(tT);view('<h1>加入<br>愛迪樂知識王</h1><d
  document.getElementById('goB').onclick=()=>{const r=document.getElementById('room').value.replace(/\D/g,''),n=document.getElementById('nm').value.trim();if(r.length!==4)return form('房號是 4 位數字');if(!n)return form('請輸入名字');room=r;name=n.slice(0,12);SS('adlqRoom',room);SS('adlqName',name);start()}};
 const base=()=>'adlq/'+room+'/';
 const start=()=>{tries=0;view('<div class="pulse"></div><h1 style="text-align:center">連線中…</h1>');connect(bi)};
-const connect=i=>{bi=i;if(mq){try{mq.end(true)}catch(e){}}st=null;joined=false;
+const connect=i=>{bi=i;if(mq){try{mq.end(true)}catch(e){}}st=null;joined=false;sig='';
  const c=mqtt.connect(BROK[i],{clientId:'adlp'+id+Math.random().toString(36).slice(2,6),reconnectPeriod:2500,connectTimeout:6000,keepalive:30});mq=c;
- clearTimeout(fT);fT=setTimeout(()=>{if(mq===c&&!st){tries++;if(tries>=4){c.end(true);form('找不到這個房間，請確認房號，或等主持人開房')}else connect((i+1)%BROK.length)}},4500);
- c.on('connect',()=>{document.body.classList.remove('offline');c.subscribe([base()+'state',base()+'p'],{qos:1})});
+ clearTimeout(fT);fT=setTimeout(()=>{if(mq===c&&!st){tries++;if(tries>=4){clearInterval(hT);c.end(true);form('找不到這個房間，請確認房號，或等主持人開房')}else connect((i+1)%BROK.length)}},6000);
+ c.on('connect',()=>{document.body.classList.remove('offline');c.subscribe([base()+'state',base()+'p'],{qos:1},()=>{const h=()=>{if(mq===c&&c.connected&&!st)c.publish(base()+'hello',JSON.stringify({id}))};h();clearInterval(hT);hT=setInterval(()=>{st?clearInterval(hT):h()},1500)})});
  c.on('close',()=>{if(mq===c&&st)document.body.classList.add('offline')});
  c.on('message',(t,m,pk)=>{if(mq!==c)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}
   if(t.endsWith('/p')){if(d.ids&&d.ids[id]){joined=true;clearInterval(jT);jT=null}else if(st)sayJoin();return}
   if(d.ph==='closed'){st=null;c.end(true);return form('這一局已結束，請輸入新的房號')}
-  if(d.ph==='q'&&!pk.retain)skew=Date.now()-d.ts;
-  const first=!st;st=d;if(first)sayJoin();show()})};
+  if(d.now&&!pk.retain)skew=Date.now()-d.now;
+  const first=!st,sg=d.ph+':'+d.qi;st=d;if(first)sayJoin();if(sg!==sig||first){sig=sg;show()}})};
 const sayJoin=()=>{const f=()=>{if(mq&&mq.connected&&!joined)mq.publish(base()+'join',JSON.stringify({id,n:name}),{qos:1})};f();if(!jT)jT=setInterval(()=>{joined?(clearInterval(jT),jT=null):f()},2500)};
 const show=()=>{clearInterval(tT);const d=st;
  if(d.ph==='lobby')return view('<div class="pulse"></div><h1 style="text-align:center">你進來了！</h1><p style="text-align:center">看大螢幕有沒有出現你的名字，<br>等主持人開始。</p>');

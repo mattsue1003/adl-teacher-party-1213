@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>愛迪樂知識王</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#2a2828;--co:#ec6d56;--ye:#f9c059;--te:#24b7bc;--teI:#0f8589;--bg:#f6f4f0;--f:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+html,body{height:100%}
+body{font-family:var(--f);background:var(--ink);color:#fff;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#app{min-height:100dvh;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));gap:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+.top .dots{display:flex;gap:6px}.top .dots i{width:10px;height:10px;border-radius:50%}
+.top .dots i:nth-child(1){background:var(--co)}.top .dots i:nth-child(2){background:var(--ye)}.top .dots i:nth-child(3){background:var(--te)}
+.top .me{font-size:15px;color:#d8d4cf;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em}
+p{font-size:18px;line-height:1.5;color:#d8d4cf}
+label{font-size:15px;font-weight:700;color:#d8d4cf;display:block;margin-bottom:6px}
+input{width:100%;border:0;border-radius:18px;padding:16px 18px;font:800 24px var(--f);color:var(--ink);background:#fff}
+input:focus{outline:4px solid var(--ye)}
+#room{letter-spacing:.3em;text-align:center;font-size:34px}
+button{font-family:var(--f);border:0;cursor:pointer}
+.btn{border-radius:999px;padding:18px;font-weight:900;font-size:22px;background:var(--ye);color:var(--ink);width:100%}
+.btn:disabled{opacity:.5}
+.err{color:#ffb4a6;font-weight:700;min-height:1.4em;font-size:16px}
+.qh{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#d8d4cf;font-size:16px}
+.qt{font-size:22px;font-weight:800;line-height:1.35;color:#fff}
+.bar{height:8px;border-radius:8px;background:#3f3a3a;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--co),var(--ye),var(--te));width:100%}
+.ops{flex:1;display:grid;grid-template-rows:repeat(4,minmax(64px,1fr));gap:12px}
+.op{border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:20px;line-height:1.25;color:#fff;text-align:left;transition:transform .15s,opacity .3s}
+.op:active{transform:scale(.97)}
+.op i{font-style:normal;flex:none;width:36px;height:36px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-size:17px}
+.o0{background:var(--co)}.o1{background:var(--teI)}.o2{background:#b5790a}.o3{background:#5b5fc7}
+.ops.sent .op{opacity:.25}.ops.sent .op.mine{opacity:1;box-shadow:0 0 0 4px #fff}
+.big{font-size:84px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.card{background:#353131;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.ok .card{background:var(--teI)}.ng .card{background:#7d3327}
+.card small{font-size:16px;color:#ffffffcc;font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row .card{padding:18px}.row b{font-size:38px;font-weight:900;font-variant-numeric:tabular-nums}
+.pulse{width:64px;height:64px;border-radius:50%;background:var(--ye);margin:0 auto;animation:pu 1.2s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(.7);opacity:.6}}
+.off{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:var(--co);border-radius:999px;padding:6px 16px;font-weight:800;font-size:14px;display:none;z-index:5}
+body.offline .off{display:block}
+</style>
+</head>
+<body>
+<div class="off">重新連線中…</div>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+{
+const BROK=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const app=document.getElementById('app'),qs=new URLSearchParams(location.search);
+const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let id=LS('adlqId');if(!id){id='p'+Math.random().toString(36).slice(2,12);SS('adlqId',id)}
+let room=(qs.get('r')||LS('adlqRoom')||'').replace(/\D/g,'').slice(0,4),bi=+(qs.get('b')||0)%BROK.length,name=LS('adlqName')||'';
+let mq=null,st=null,joined=false,skew=0,jT=null,fT=null,tT=null,tries=0,lastQ=null;
+const sent=()=>{try{return JSON.parse(LS('adlqSent')||'{}')}catch(e){return{}}};
+const head=()=>'<div class="top"><div class="dots"><i></i><i></i><i></i></div><span>愛迪樂知識王</span><span class="me">'+esc(name)+'</span></div>';
+const view=(h,cls)=>{app.className=cls||'';app.innerHTML=head()+'<div class="main">'+h+'</div>'};
+const form=msg=>{clearInterval(tT);view('<h1>加入<br>愛迪樂知識王</h1><div><label for="room">房號（大螢幕上的 4 位數字）</label><input id="room" inputmode="numeric" maxlength="4" autocomplete="off" value="'+esc(room)+'"></div><div><label for="nm">你的名字（本名＋職種，例：孟修 OT）</label><input id="nm" maxlength="12" autocomplete="off" value="'+esc(name)+'"></div><div class="err">'+(msg||'')+'</div><button class="btn" id="goB">加入遊戲</button>');
+ document.getElementById('goB').onclick=()=>{const r=document.getElementById('room').value.replace(/\D/g,''),n=document.getElementById('nm').value.trim();if(r.length!==4)return form('房號是 4 位數字');if(!n)return form('請輸入名字');room=r;name=n.slice(0,12);SS('adlqRoom',room);SS('adlqName',name);start()}};
+const base=()=>'adlq/'+room+'/';
+const start=()=>{tries=0;view('<div class="pulse"></div><h1 style="text-align:center">連線中…</h1>');connect(bi)};
+const connect=i=>{bi=i;if(mq){try{mq.end(true)}catch(e){}}st=null;joined=false;
+ const c=mqtt.connect(BROK[i],{clientId:'adlp'+id+Math.random().toString(36).slice(2,6),reconnectPeriod:2500,connectTimeout:6000,keepalive:30});mq=c;
+ clearTimeout(fT);fT=setTimeout(()=>{if(mq===c&&!st){tries++;if(tries>=4){c.end(true);form('找不到這個房間，請確認房號，或等主持人開房')}else connect((i+1)%BROK.length)}},4500);
+ c.on('connect',()=>{document.body.classList.remove('offline');c.subscribe([base()+'state',base()+'p'],{qos:1})});
+ c.on('close',()=>{if(mq===c&&st)document.body.classList.add('offline')});
+ c.on('message',(t,m,pk)=>{if(mq!==c)return;let d;try{d=JSON.parse(m.toString())}catch(e){return}
+  if(t.endsWith('/p')){if(d.ids&&d.ids[id]){joined=true;clearInterval(jT);jT=null}else if(st)sayJoin();return}
+  if(d.ph==='closed'){st=null;c.end(true);return form('這一局已結束，請輸入新的房號')}
+  if(d.ph==='q'&&!pk.retain)skew=Date.now()-d.ts;
+  const first=!st;st=d;if(first)sayJoin();show()})};
+const sayJoin=()=>{const f=()=>{if(mq&&mq.connected&&!joined)mq.publish(base()+'join',JSON.stringify({id,n:name}),{qos:1})};f();if(!jT)jT=setInterval(()=>{joined?(clearInterval(jT),jT=null):f()},2500)};
+const show=()=>{clearInterval(tT);const d=st;
+ if(d.ph==='lobby')return view('<div class="pulse"></div><h1 style="text-align:center">你進來了！</h1><p style="text-align:center">看大螢幕有沒有出現你的名字，<br>等主持人開始。</p>');
+ if(d.ph==='q'){lastQ=d;const sn=sent()[room+':'+d.qi];
+  view('<div class="qh"><span>第 '+(d.qi+1)+' / '+d.n+' 題</span><span id="tl"></span></div><div class="bar"><i id="tb"></i></div><div class="qt">'+esc(d.t)+'</div><div class="ops'+(sn!==undefined?' sent':'')+'">'+d.o.map((o,i)=>'<button class="op o'+i+(sn===i?' mine':'')+'" data-c="'+i+'"><i>'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></button>').join('')+'</div>'+(sn!==undefined?'<p style="text-align:center">已送出，看大螢幕！</p>':''));
+  const ops=app.querySelector('.ops');ops.onclick=e=>{const b=e.target.closest('.op');if(!b||ops.classList.contains('sent'))return;const c=+b.dataset.c;if(!mq||!mq.connected)return;mq.publish(base()+'ans',JSON.stringify({id,qi:d.qi,c}),{qos:1});const s=sent();s[room+':'+d.qi]=c;SS('adlqSent',JSON.stringify(s));ops.classList.add('sent');b.classList.add('mine');if(navigator.vibrate)navigator.vibrate(30)};
+  const tk=()=>{const left=Math.min(d.dur,Math.max(0,d.dur-(Date.now()-skew-d.ts)/1000)),a=document.getElementById('tl'),b=document.getElementById('tb');if(a)a.textContent=Math.ceil(left)+' 秒';if(b)b.style.width=(left/d.dur*100)+'%';if(left<=0){clearInterval(tT);ops.classList.add('sent')}};tk();tT=setInterval(tk,200);return}
+ if(d.ph==='rev'){const r=d.r&&d.r[id];if(!r)return view('<div class="pulse"></div><h1 style="text-align:center">你加入了！</h1><p style="text-align:center">下一題開始一起玩。</p>');
+  const ok=r[3]===1,none=r[3]===-1;
+  return view('<div class="card"><small>第 '+(d.qi+1)+' 題</small><h1>'+(ok?'答對了！':none?'來不及作答':'差一點')+'</h1><div class="big">'+(ok?'+'+r[0]:'+0')+'</div><small>正確答案：'+esc('ABCD'[d.a]+'　'+(d.o?d.o[d.a]:''))+'</small></div><div class="row"><div class="card"><small>總分</small><b>'+r[1]+'</b></div><div class="card"><small>目前名次</small><b>第 '+r[2]+' 名</b></div></div>',ok?'ok':'ng')}
+ if(d.ph==='end'){const r=d.r&&d.r[id];if(!r)return view('<h1 style="text-align:center">遊戲結束</h1>');
+  return view('<div class="card" style="background:'+(r[2]<=3?'var(--ye);color:var(--ink)':'#353131')+'"><small style="color:inherit">最終名次</small><div class="big">第 '+r[2]+' 名</div><h1>'+r[1]+' 分</h1></div><p style="text-align:center">'+(r[2]<=3?'恭喜！準備上台領獎。':'謝謝參與，看大螢幕的頒獎。')+'</p>')}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mq&&!mq.connected&&st)mq.reconnect()});
+if(typeof mqtt==='undefined')view('<h1>需要網路</h1><p>請確認手機有網路後重新整理。</p>');
+else if(room.length===4&&name&&(qs.get('r')===LS('adlqRoom')||!qs.get('r')))start();else form();
+}
+</script>
+</body>
+</html>

@@ -170,6 +170,10 @@ input[type=range]{accent-color:var(--acc);width:160px}
 .end .q{display:flex;flex-direction:column;gap:10px;align-items:center;font-weight:700;font-size:15px}
 .svcmap .card .ph{font:800 clamp(20px,1.7vw,28px) var(--f);color:var(--accI);font-variant-numeric:tabular-nums}
 .svcmap .card.hl{background:var(--co);color:#fff}.svcmap .card.hl p{color:#fff3ef}.svcmap .card.hl .ph{color:#fff}.svcmap .card.hl .tag{background:#fff;color:var(--coI)}
+.ptb{display:grid;grid-auto-rows:1fr;gap:clamp(5px,.8vh,10px)}
+.pr{display:grid;grid-template-columns:10px minmax(0,.22fr) minmax(0,1fr) auto;align-items:center;gap:clamp(12px,1.6vw,28px);background:#fff;border-radius:16px;overflow:hidden;padding-right:clamp(16px,2vw,34px);font-size:clamp(17px,min(1.9vw,3.4vh),34px);line-height:1.25}
+.pr i{align-self:stretch}.pr .pc{font-weight:900}.pr .pd{font-weight:600}.pr b{font:900 clamp(24px,min(3vw,5.2vh),54px)/1 var(--f);white-space:nowrap}.pr b small{font-size:.5em;font-weight:800}
+@media (max-width:760px){.pr{grid-template-columns:8px minmax(0,1fr) auto;padding:8px 14px 8px 0}.pr .pc{grid-column:2;font-size:.8em}.pr .pd{grid-column:2}.pr b{grid-column:3;grid-row:1/3}.pr i{grid-row:1/3}}
 .strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:clamp(16px,1.3vw,20px)}
 .strip b{background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px}.strip span{background:#fff;border-radius:999px;padding:8px 18px;font-weight:600}
 .strip.dk b{background:var(--ink)}.strip.dk span{background:#ffffffcc}
@@ -576,6 +580,17 @@ h3{font-size:clamp(24px,2.3vw,36px)}
   <div class="card"><span class="tag tc">品質</span><div class="big" style="color:var(--coI)">品質</div><div><h3>社區課程</h3><p>私接課程與課程品質，請大家一起守護愛迪樂的口碑</p></div></div>
  </div>
 </section>
+<section class="s" id="sHb" data-c="y" data-t="工作手冊重點" data-n="<b>社區講師工作手冊 V4</b> 已改版。四個時間點的必做事項：課前一週確認五要素、當天準時到課、發生意外先通報、每月 5 日內交紀錄。紅線行為請特別留意。">
+ <div class="k">攜手同行 ・ 社區講師工作手冊 V4</div>
+ <h2>工作手冊改版，四個時間點必做</h2>
+ <div class="grow c4">
+  <div class="card" style="border-top:10px solid var(--te)"><span class="tag tt">課前一週</span><div><h3>確認課前五要素</h3><p>聯繫據點負責人：課程時地、長者狀況、參與人數、材料與收款、場地設備</p></div></div>
+  <div class="card" style="border-top:10px solid var(--ye)"><span class="tag ty">課程當天</span><div><h3>準時到課、不早退</h3><p>臨時無法到課，最晚課前 1 小時告知社區或找代課；課程時段不得離開</p></div></div>
+  <div class="card" style="border-top:10px solid var(--co)"><span class="tag tc">發生意外</span><div><h3>先通報，再紀錄</h3><p>立即聯繫社區負責人或 119／110，當日課後回報，事後填緊急事件紀錄表並追蹤關懷</p></div></div>
+  <div class="card" style="border-top:10px solid var(--te)"><span class="tag tt">每月</span><div><h3>5 日內交服務紀錄</h3><p>完成派案系統服務紀錄、前後測與課後滿意度調查</p></div></div>
+ </div>
+ <div class="strip"><b>紅線</b><span>私接課程或轉案給非愛迪樂人員：停止合作</span><span>外流教案、未經同意推銷、洩漏個資：記 6 點</span></div>
+</section>
 <section class="s" id="sPts" data-c="t" data-t="榮譽積點" data-n="116 年新制：<b>榮譽積點</b>。平時依數據累積積點，年底表揚大會頒發六個年度獎項；積點也可以抵銷記點。每人最多領 2 個獎。社區講師工作手冊已改版為 V4，請依最新版本。">
  <div class="k">攜手同行 ・ 116 年新制｜榮譽積點</div>
  <h2>平時累積榮譽積點，年底拿獎</h2>
@@ -587,6 +602,12 @@ h3{font-size:clamp(24px,2.3vw,36px)}
  </div>
  <div class="strip"><b>提醒</b><span>積點可抵銷記點</span><span>每人最多領 2 個獎</span><span>社區講師工作手冊 V4 已改版，請依最新版本</span></div>
 </section>
+<section class="s" id="sPtb" data-c="y" data-t="榮譽積點計算表" data-n="<b>榮譽積點計算表</b>完整七項。由課程管理人員每月登錄累計，作為年度獎項評選的依據。一般項目 1 點，加權項目（緊急代課、高滿意度、社區表揚）2 點。">
+ <div class="k">攜手同行 ・ 116 年新制｜榮譽積點計算表</div>
+ <h2>榮譽積點計算表</h2>
+ <div class="grow ptb"><div class="pr"><i style="background:var(--te)"></i><span class="pc">服務量能</span><span class="pd">完成 1 堂社區服務（不論當堂時數）</span><b style="color:var(--teI)">+1<small>／堂</small></b></div><div class="pr"><i style="background:var(--ye)"></i><span class="pc">回應與行政</span><span class="pd">行政回覆（公司訊息、表單、滿意度等）4 小時內回覆</span><b style="color:var(--yeI)">+1<small>／次</small></b></div><div class="pr"><i style="background:var(--ye)"></i><span class="pc">回應與行政</span><span class="pd">當月 5 日內完成派案系統服務紀錄</span><b style="color:var(--yeI)">+1<small>／月</small></b></div><div class="pr"><i style="background:var(--co)"></i><span class="pc">支援代課</span><span class="pd">緊急代課（原講師於課前 48 小時內提出需求）</span><b style="color:var(--coI)">+2<small>／堂</small></b></div><div class="pr"><i style="background:var(--co)"></i><span class="pc">支援代課</span><span class="pd">一般代課</span><b style="color:var(--coI)">+1<small>／堂</small></b></div><div class="pr"><i style="background:var(--te)"></i><span class="pc">服務品質</span><span class="pd">單期課程滿意度平均達 4.5 分以上（5 分量表）</span><b style="color:var(--teI)">+2<small>／期</small></b></div><div class="pr"><i style="background:var(--te)"></i><span class="pc">服務品質</span><span class="pd">獲社區書面或公開表揚</span><b style="color:var(--teI)">+2<small>／次</small></b></div></div>
+ <div class="strip"><b>說明</b><span>課程管理人員每月登錄累計</span><span>年度獎項評選依據</span><span>一般項目 1 點、加權項目 2 點</span></div>
+</section>
 <section class="s" id="sRef" data-c="c" data-t="轉介獎勵" data-n="最新<b>轉介獎勵</b>：在社區發現課程需求、有照護需求的長者或企業服務機會，轉介給公司<b>成案就有獎金</b>。限新開發案件、要事前登錄、以成案為準、同一案只發一人，每季結算一次。">
  <div class="k">攜手同行 ・ 116 年新制｜轉介獎勵</div>
  <h2>轉介成案，就有獎金</h2>
@@ -597,6 +618,18 @@ h3{font-size:clamp(24px,2.3vw,36px)}
   <div class="card" style="border-top:10px solid var(--co)"><span class="tag tc">個案轉介</span><div class="big" style="color:var(--coI)">2%</div><div><h3>治療所、居家復能、自費居服</h3><p>服務費用 2%；評估後成功開案，以 12 次服務為限</p></div></div>
  </div>
  <div class="strip"><b>認定</b><span>限新開發案件</span><span>開課、開案前先登錄</span><span>以成案為準</span><span>須經本人或家屬同意</span><span>每季結算（1、4、7、10 月）</span></div>
+</section>
+<section class="s" id="sRule" data-c="t" data-t="轉介認定原則" data-n="轉介獎勵的<b>六個認定原則</b>：限新開發案件、轉介給別人服務也有獎金、要事前登錄、以成案為準、同一案只發一人、每季結算。">
+ <div class="k">攜手同行 ・ 116 年新制｜轉介獎勵認定原則</div>
+ <h2>轉介獎金，六個認定原則</h2>
+ <div class="grow c3">
+  <div class="card" style="border-top:10px solid var(--te)"><div><h3>限新開發案件</h3><p>公司原本沒服務的新單位、新個案或新專案；原單位的代課、續辦、加開不列入</p></div></div>
+  <div class="card" style="border-top:10px solid var(--ye)"><div><h3>轉給他人服務也有</h3><p>不論由自己或公司指派其他老師服務，轉介者都能領</p></div></div>
+  <div class="card" style="border-top:10px solid var(--co)"><div><h3>事前登錄</h3><p>開課、開案或簽約前，把資訊交給課程管理人員登錄；事後補報不發放</p></div></div>
+  <div class="card" style="border-top:10px solid var(--co)"><div><h3>以成案為準</h3><p>確定開課、完成簽約、確認開案才算；只提供名單而未成案不發放</p></div></div>
+  <div class="card" style="border-top:10px solid var(--te)"><div><h3>不重複發放</h3><p>同一案件只由 1 人領取，以最先登錄者為準</p></div></div>
+  <div class="card" style="border-top:10px solid var(--ye)"><div><h3>每季結算</h3><p>1、4、7、10 月結算前一季，例如 4 月結算 1 到 3 月</p></div></div>
+ </div>
 </section>
 <section class="s" id="sSign" data-c="t" data-t="116 年度簽約" data-n="簽約流程：<b>領合約、確認條款、簽署交回</b>。有問題找莉安、潘潘。居家復能雙北、桃園的契約與收據也一起辦。">
  <div class="k">11:50 ・ 攜手同行｜116 年度簽約</div>

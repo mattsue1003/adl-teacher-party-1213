@@ -526,7 +526,9 @@ a.hbr:hover span,a.ql:hover,a.sl:hover{opacity:.75}
 /* ---- quiz game (host) ---- */
 #game{min-height:0;position:relative}
 .gwrap{position:relative;display:flex;flex-direction:column;min-height:0}.gwrap>#game{flex:1;min-height:0;display:flex;flex-direction:column}
-.grs{position:absolute;right:0;bottom:-2px;z-index:5;border:1px solid #5a5454;border-radius:999px;background:#2a2828;color:#bdb8b2;font:700 clamp(13px,1vw,16px) var(--f);padding:8px 16px;cursor:pointer;opacity:.75}.grs:hover{opacity:1;color:#fff}
+.gtools{position:absolute;right:0;bottom:-2px;z-index:5;display:flex;gap:8px}#gbgm{position:absolute;width:1px;height:1px;left:-9999px;top:0;overflow:hidden}
+.gmu{border:1px solid #5a5454;border-radius:999px;background:#2a2828;color:#bdb8b2;font:700 clamp(13px,1vw,16px) var(--f);padding:8px 16px;cursor:pointer;opacity:.75}.gmu.on{color:var(--ye);border-color:var(--ye)}.gmu:hover{opacity:1}
+.grs{border:1px solid #5a5454;border-radius:999px;background:#2a2828;color:#bdb8b2;font:700 clamp(13px,1vw,16px) var(--f);padding:8px 16px;cursor:pointer;opacity:.75}.grs:hover{opacity:1;color:#fff}
 .gcf{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(20,18,18,.82);backdrop-filter:blur(6px)}.gcf[hidden]{display:none}
 .gcb{background:#fffdf9;color:var(--ink);border-radius:28px;padding:clamp(24px,3vw,44px);width:min(760px,94%);display:grid;gap:18px}
 .gcb h3{font:900 clamp(26px,2.6vw,42px)/1.2 var(--f);margin:0}.gcb p{margin:0;font-size:clamp(17px,1.4vw,22px);color:#5b5555}
@@ -1042,7 +1044,7 @@ a.hbr:hover span,a.ql:hover,a.sl:hover{opacity:.75}
 </section>
 <section class="s dark" id="sKahoot" data-c="t" data-t="愛迪樂知識王" data-n="自己的搶答遊戲：<b>手機掃 QR、輸入名字就加入</b>。共 20 題，每題 20 秒，答對又答得快分數越高。按 Enter 或畫面上的按鈕進到下一步。">
  <div class="k">13:00 ・ 共學薈萃｜愛迪樂知識王</div>
- <div class="grow gwrap"><div id="game"><div class="gmsg">準備中…</div></div><button class="grs" id="gRS" type="button">↺ 重新開始</button><div class="gcf" id="gCF" hidden><div class="gcb"><h3>確定要重新開始嗎？</h3><p id="gCFi"></p><div class="gco"><button type="button" class="gc1" data-m="keep"><b>從第 1 題重來</b><span>保留房號與已加入的老師，分數全部歸零</span></button><button type="button" class="gc2" data-m="new"><b>全部清空，開新房號</b><span>老師要重新掃 QR 加入</span></button></div><label class="gck"><input type="checkbox" id="gCK"> 我確定，分數會清除且無法復原</label><button type="button" class="gcx" data-m="x">取消，繼續遊戲</button></div></div></div>
+ <div class="grow gwrap"><div id="game"><div class="gmsg">準備中…</div></div><div class="gtools"><button class="gmu on" id="gMU" type="button">♪ 作答音樂：開</button><button class="grs" id="gRS" type="button">↺ 重新開始</button></div><div id="gbgm" aria-hidden="true"></div><div class="gcf" id="gCF" hidden><div class="gcb"><h3>確定要重新開始嗎？</h3><p id="gCFi"></p><div class="gco"><button type="button" class="gc1" data-m="keep"><b>從第 1 題重來</b><span>保留房號與已加入的老師，分數全部歸零</span></button><button type="button" class="gc2" data-m="new"><b>全部清空，開新房號</b><span>老師要重新掃 QR 加入</span></button></div><label class="gck"><input type="checkbox" id="gCK"> 我確定，分數會清除且無法復原</label><button type="button" class="gcx" data-m="x">取消，繼續遊戲</button></div></div></div>
 </section>
 <section class="s" data-c="y" data-t="前三名頒獎" data-n="知識王前三名頒獎。<b>遊戲結束後名字會自動帶入</b>，也可以點名字直接修改。">
  <div class="k">14:10 ・ 知識王前三名</div>
@@ -1114,6 +1116,7 @@ const setCur=i=>{cur=i;barI.style.width=((i+1)/N*100)+'%';cnt.textContent=(i+1)+
  document.body.classList.toggle('on-dark',S[i].classList.contains('dark')||(S[i].classList.contains('blue')&&S[i].dataset.c!=='y'));
  if(S[i].id==='sKahoot'&&window.gameOpen)window.gameOpen();
  if(S[i].id!=='sWarm'&&ytP&&ytP.pauseVideo)try{ytP.pauseVideo()}catch(e){}
+ if(typeof bgSync==='function')setTimeout(bgSync,0);
  if(lastI!==i){const prev=lastI;lastI=i;if(prev>=0){runTx(i,i>prev?1:-1);setTimeout(()=>S[prev]!==S[cur]&&S[prev].classList.remove('in'),700)}setTimeout(()=>decode(S[i]),200)}
  S[i].classList.add('in');notes.innerHTML='<b>'+(i+1)+'｜'+S[i].dataset.t+'</b>　'+(S[i].dataset.n||'');
   if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1));
@@ -1192,14 +1195,14 @@ let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitAl
 }
 
 /* warm-up music: two songs in order */
+const ytQ=[];let ytAS=0;const ytApi=cb=>{if(window.YT&&YT.Player){cb();return}ytQ.push(cb);if(ytAS)return;ytAS=1;window.onYouTubeIframeAPIReady=()=>{ytQ.splice(0).forEach(f=>f())};const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.onerror=()=>{ytAS=0;ytQ.length=0;const c=document.getElementById('ytGo');if(c)c.querySelector('span').textContent='需要網路才能播放'};document.head.appendChild(t)};
 const YV=['ut9knXb4MvY','z-WU8wN-pic'];let ytP=null,ytI=0,ytL=false;
 const ytMark=i=>{ytI=i;document.querySelectorAll('.sg').forEach((b,k)=>b.classList.toggle('on',k===i))};
 const ytFail=()=>{const c=document.getElementById('ytGo');c.style.display='';c.classList.add('err');c.querySelector('span').textContent='這首無法內嵌，按這裡到 YouTube 播放';c.onclick=()=>window.open('https://www.youtube.com/watch?v='+YV[ytI],'_blank','noopener')};
 const ytPlay=i=>{ytMark(i);const c=document.getElementById('ytGo');c.classList.remove('err');c.onclick=()=>ytPlay(ytI);
  if(ytP&&ytP.loadVideoById){c.style.display='none';ytP.loadVideoById(YV[i]);return}
  if(ytL)return;ytL=true;c.querySelector('span').textContent='載入中…';
- window.onYouTubeIframeAPIReady=()=>{ytP=new YT.Player('ytp',{videoId:YV[ytI],playerVars:{autoplay:1,rel:0,playsinline:1},events:{onReady:e=>{c.style.display='none';e.target.playVideo()},onStateChange:e=>{if(e.data===0&&ytI===0)ytPlay(1)},onError:ytFail}})};
- const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.onerror=()=>{ytL=false;c.querySelector('span').textContent='需要網路才能播放'};document.head.appendChild(t)};
+ ytApi(()=>{ytP=new YT.Player('ytp',{videoId:YV[ytI],playerVars:{autoplay:1,rel:0,playsinline:1},events:{onReady:e=>{c.style.display='none';e.target.playVideo()},onStateChange:e=>{if(e.data===0&&ytI===0)ytPlay(1)},onError:ytFail}})})};
 document.getElementById('ytGo').onclick=()=>ytPlay(ytI);
 document.querySelectorAll('.sg').forEach(b=>b.onclick=()=>ytPlay(+b.dataset.i));
 /* timer */
@@ -1263,6 +1266,15 @@ const gDoNew=()=>{clearInterval(gT);const old=G.room;gPub('state',{ph:'closed'},
  cf.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b){if(e.target===cf)close();return}
   const m=b.dataset.m;if(m==='x'){close();return}if(!ck.checked)return;close();m==='keep'?gRestartKeep():gDoNew()});
  cf.addEventListener('keydown',e=>e.stopPropagation());})();
+
+const BGM=['XAYhNHhxN0A','QL4KI_Ii6KM','yvPwOyaILT8'];let bgP=null,bgOn=true,bgQi=-2,bgLast=-1,bgWant=null;
+const bgPick=()=>{let i;do{i=Math.floor(Math.random()*BGM.length)}while(BGM.length>1&&i===bgLast);bgLast=i;return BGM[i]};
+const bgStart=()=>{const v=bgPick();try{if(ytP&&ytP.pauseVideo)ytP.pauseVideo()}catch(e){}
+ if(bgP&&bgP.loadVideoById){bgP.setVolume(70);bgP.loadVideoById(v);return}
+ bgWant=v;if(bgP)return;bgP=1;ytApi(()=>{bgP=new YT.Player('gbgm',{width:1,height:1,videoId:bgWant,playerVars:{autoplay:1,playsinline:1,controls:0,rel:0},events:{onReady:e=>{e.target.setVolume(70);if(G.ph==='q'&&bgOn)e.target.playVideo();else e.target.pauseVideo()},onError:()=>{if(G.ph==='q'&&bgOn&&bgP.loadVideoById)bgP.loadVideoById(bgPick())}}})})};
+const bgStop=()=>{bgQi=-2;if(bgP&&bgP.pauseVideo)try{bgP.pauseVideo()}catch(e){}};
+const bgSync=()=>{const here=S[cur]&&S[cur].id==='sKahoot';if(bgOn&&here&&G.ph==='q'){if(bgQi!==G.qi){bgQi=G.qi;bgStart()}}else bgStop()};
+document.getElementById('gMU').onclick=e=>{e.stopPropagation();bgOn=!bgOn;const b=e.currentTarget;b.classList.toggle('on',bgOn);b.textContent='♪ 作答音樂：'+(bgOn?'開':'關');bgSync()};
 const SHP=['A','B','C','D'];
 const gRender=()=>{const np=Object.keys(G.P).length,n=QZ.length;let h='';
  if(G.ph==='lobby'){const url=PLAY+'?r='+G.room+'&b='+bi;
@@ -1274,7 +1286,7 @@ const gRender=()=>{const np=Object.keys(G.P).length,n=QZ.length;let h='';
   h='<div class="gbd"><div class="gh"><span class="gno">排行榜 ・ 第 '+(G.qi+1)+' / '+n+' 題後</span><button class="gprim">'+(last?'公布最終成績':'下一題')+'</button></div><div class="grows">'+r.map(([id,p],i)=>'<div class="gr"><b>'+(i+1)+'</b><span>'+esc(p.n)+'</span><em><i style="width:'+Math.max(4,p.s/mx*100)+'%"></i></em><strong>'+p.s+'</strong><small>'+(G.R[id]&&G.R[id][0]?'+'+G.R[id][0]:'')+'</small></div>').join('')+'</div></div>';GE.innerHTML=h}
  else{const r=gRank(),t=r.slice(0,3),rest=r.slice(3,11);
   h='<div class="gend"><div class="gpod">'+[1,0,2].map(i=>t[i]?'<div class="gp gp'+(i+1)+'"><span>'+esc(t[i][1].n)+'</span><strong>'+t[i][1].s+' 分</strong><b>'+(i+1)+'</b></div>':'<div></div>').join('')+'</div><div class="gside"><h3>最終成績</h3><div class="glist">'+rest.map(([id,p],i)=>'<div><b>'+(i+4)+'</b><span>'+esc(p.n)+'</span><strong>'+p.s+'</strong></div>').join('')+'</div><div class="gbt"><button class="gprim">前往頒獎</button><button class="gsec" id="gRs">開新的一局</button></div></div></div>';GE.innerHTML=h}
- const pb=GE.querySelector('.gprim');if(pb)pb.onclick=gNext;const rs=document.getElementById('gRs');if(rs)rs.onclick=()=>gReset(rs)};
+ const pb=GE.querySelector('.gprim');if(pb)pb.onclick=gNext;const rs=document.getElementById('gRs');if(rs)rs.onclick=()=>gReset(rs);bgSync()};
 window.gameOpen=async()=>{if(gOpen)return;gOpen=true;let sv=null;try{sv=JSON.parse(localStorage.getItem(LSK))}catch(e){}
  if(sv&&sv.room&&!sv.done&&Date.now()-sv.ts<8*3600e3){G={room:sv.room,qi:sv.qi,ph:sv.qi>=0?'board':'lobby',P:sv.P||{},A:{},R:{},dur:20};G.R=gRes()}else{gNew();gSave()}
  GE.innerHTML='<div class="gmsg">連線中…</div>';

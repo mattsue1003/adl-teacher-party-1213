@@ -10,7 +10,7 @@
 <style>
 /* VOICE: confident creative-studio pitch, warm but exact; one idea per slide, the body is the demo.
    IDEA: a studio showreel (lusion.co): glossy objects floating in light, huge tight type, pill controls.
-   PICTURE: 3D cluster of glossy everyday objects (pill, basketball, teddy, T-shirt, toothbrush, mug, glasses, dumbbell) in logo colours that move away from the pointer; each test slide's live widget is its picture.
+   PICTURE: 14 different glossy everyday objects (pill, basketball, teddy, T-shirt, toothbrush, mug, glasses, dumbbell, apple, bottle, book, clock, pencil, rice bowl), one of each, in logo colours, drifting freely across the whole cover and moving away from the pointer; each test slide's live widget is its picture.
    COLOUR and TYPE: logo palette: coral #ec6d56 (長照), yellow #f9c059 (復健), teal #24b7bc (預防延緩), charcoal #2a2828 ink and night; warm paper #f6f4f0.
    LAYOUT: full-screen horizontal deck, fixed top bar and bottom progress, big rounded cards that fill the frame. */
 :root{--bg:#f6f4f0;--ink:#2a2828;--mut:#6b6868;--co:#ec6d56;--ye:#f9c059;--te:#24b7bc;--coI:#c94a33;--yeI:#a86e00;--teI:#0f8589;--acc:var(--co);--accI:var(--coI);--acc2:#ff9b87;--card:#fff;--line:#e6e2dc;--night:#232121;
@@ -1044,20 +1044,26 @@ const OBJ={
  brush:(a)=>{const g=grp(M(new G.CapsuleGeometry(.09,1.5,8,20),a,0,-.25),M(new G.BoxGeometry(.2,.42,.1),a,0,.68));for(let i=0;i<4;i++)for(let j=0;j<2;j++)g.add(M(new G.CylinderGeometry(.035,.035,.18,10),i%2?CR:TE,-.05+j*.1,.52+i*.1,.13,Math.PI/2));return g},
  mug:(a)=>grp(M(new G.CylinderGeometry(.45,.4,.85,48),a),M(new G.TorusGeometry(.24,.07,16,40,Math.PI*1.2),a,.45,0,0,0,0,-Math.PI*.6),M(new G.CylinderGeometry(.38,.38,.02,40),CH,0,.4)),
  glasses:()=>{const t=new G.TorusGeometry(.3,.05,16,48);return grp(M(t,CH,-.38),M(t,CH,.38),M(new G.CylinderGeometry(.035,.035,.2,10),CH,0,.06,0,0,0,Math.PI/2),M(new G.CircleGeometry(.29,40),pm2(0x9fe0e2,{transparent:true,opacity:.5,roughness:.05}),-.38),M(new G.CircleGeometry(.29,40),pm2(0x9fe0e2,{transparent:true,opacity:.5,roughness:.05}),.38))},
+ apple:()=>grp(M(new G.SphereGeometry(.55,40,40).scale(1,.92,1),CO),M(new G.CylinderGeometry(.04,.05,.28,10),pm2(0x6b4a2b,{roughness:.8}),0,.55,0,0,0,.2),M(new G.SphereGeometry(.18,20,12).scale(1,.35,.6),TE,.18,.6,0,0,0,-.5)),
+ bottle:(a)=>grp(M(new G.CylinderGeometry(.32,.32,1.1,40),a),M(new G.SphereGeometry(.32,40,20,0,Math.PI*2,0,Math.PI/2),a,0,.55),M(new G.CylinderGeometry(.16,.16,.22,30),CR,0,.88),M(new G.CylinderGeometry(.33,.33,.3,40),CR,0,-.1)),
+ book:(a)=>grp(M(new G.BoxGeometry(1.1,1.4,.26),a),M(new G.BoxGeometry(1.02,1.32,.28),CR,.06,0,0),M(new G.BoxGeometry(.6,.1,.02),CH,0,.3,.15)),
+ clock:(a)=>grp(M(new G.CylinderGeometry(.62,.62,.2,48),CR,0,0,0,Math.PI/2),M(new G.TorusGeometry(.62,.08,16,60),a),M(new G.BoxGeometry(.06,.38,.04),CH,0,.17,.12),M(new G.BoxGeometry(.06,.28,.04),CH,.12,-.05,.12,0,0,-1.1),M(new G.SphereGeometry(.07,16,16),a,0,0,.13),M(new G.SphereGeometry(.13,20,20),a,-.42,.55,0),M(new G.SphereGeometry(.13,20,20),a,.42,.55,0)),
+ pencil:(a)=>grp(M(new G.CylinderGeometry(.13,.13,1.4,6),a),M(new G.ConeGeometry(.13,.32,6),CR,0,-.86,0,Math.PI),M(new G.ConeGeometry(.045,.1,12),CH,0,-.98,0,Math.PI),M(new G.CylinderGeometry(.135,.135,.14,20),pm2(0xb9b4ae,{metalness:.6}),0,.77),M(new G.CylinderGeometry(.13,.13,.16,20),CO,0,.92)),
+ bowl:(a)=>grp(M(new G.SphereGeometry(.6,40,20,0,Math.PI*2,Math.PI/2,Math.PI/2),pm2(0xec6d56,{side:THREE.DoubleSide})),M(new G.CircleGeometry(.56,40),CR,0,-.04,0,-Math.PI/2),M(new G.SphereGeometry(.5,30,14,0,Math.PI*2,0,Math.PI/2).scale(1,.35,1),CR,0,-.04),M(new G.CylinderGeometry(.025,.035,1.3,10),a,.15,.2,0,0,0,1.15),M(new G.CylinderGeometry(.025,.035,1.3,10),a,.15,.28,.08,0,0,1.05)),
  dumbbell:(a)=>grp(M(new G.CylinderGeometry(.07,.07,1.3,16),CH,0,0,0,0,0,Math.PI/2),M(new G.CylinderGeometry(.3,.3,.26,32),a,-.56,0,0,0,0,Math.PI/2),M(new G.CylinderGeometry(.3,.3,.26,32),a,.56,0,0,0,0,Math.PI/2))
 };
-const LIST=[['ball',[],1],['pill',[CO,CR],.95],['bear',[],1.15],['shirt',[TE],1.05],['brush',[YE],1.05],['mug',[CR],.75],['glasses',[],.8],['dumbbell',[CO],.85],['pill',[TE,YE],.95],['shirt',[YE],1.05],['brush',[CO],1.05],['mug',[TE],.75],['ball',[],1],['pill',[YE,CR],.95],['dumbbell',[TE],.85],['bear',[],1.15],['shirt',[CO],1.05],['glasses',[],.8]];
+const LIST=[['ball',[],1],['pill',[CO,CR],.95],['bear',[],1.15],['shirt',[TE],1.05],['brush',[YE],1.05],['mug',[TE],.75],['glasses',[],.8],['dumbbell',[CO],.85],['apple',[],.7],['bottle',[TE],.8],['book',[YE],.9],['clock',[CO],.8],['pencil',[YE],.85],['bowl',[YE],.75]];
 const B=[];const rnd=(a,b)=>a+Math.random()*(b-a);
 LIST.forEach(([k,args,r],i)=>{const m=OBJ[k](...args);const s=rnd(1.05,1.4);m.scale.setScalar(s);
- m.position.set(rnd(-6,6),rnd(-3.5,3.5),rnd(-3,2));m.rotation.set(rnd(-.6,.6),rnd(0,6),rnd(-.6,.6));sc.add(m);
- const hx=rnd(2,8);B.push({m,v:new THREE.Vector3(),r:r*s*.85,home:new THREE.Vector3(hx,rnd(-2.2,4),rnd(-3,1.5)),sp:rnd(.2,.6),hx,w:new G.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(.004)})});
+ const n=LIST.length,ang=i/n*Math.PI*2;m.position.set(Math.cos(ang)*rnd(3,8),Math.sin(ang)*rnd(1.5,4),rnd(-3,1.5));m.rotation.set(rnd(-.6,.6),rnd(0,6),rnd(-.6,.6));sc.add(m);
+ B.push({m,v:new THREE.Vector3(),r:r*s*.85,home:new THREE.Vector3(),z:rnd(-3,1.5),fx:rnd(.035,.075)*(i%2?1:-1),fy:rnd(.045,.09),px:ang+rnd(-.4,.4),py:rnd(0,6.28),sp:rnd(.2,.6),w:new G.Vector3(rnd(-1,1),rnd(-1,1),rnd(-1,1)).multiplyScalar(.004)})});
 const mouse=new THREE.Vector3(99,99,0),ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,0,1),0),nd=new THREE.Vector2();
 addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(nd,cam);ray.ray.intersectPlane(pl,mouse)});
-const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const nar=w<900;B.forEach(b=>{b.home.x=nar?b.hx*.45-0.5:b.hx})};
+let HW=8,HH=5;const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();HH=Math.tan(cam.fov*Math.PI/360)*cam.position.z*.78;HW=HH*cam.aspect*.94/.78*.86};
 new ResizeObserver(size).observe(cv);size();
 const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tick=t=>{requestAnimationFrame(tick);const r=cv.getBoundingClientRect();if(r.right<0||r.left>innerWidth)return;t*=.001;
- for(const b of B){const p=b.m.position,h=b.home.clone();h.y+=Math.sin(t*b.sp+b.r*5)*.4;b.v.addScaledVector(h.sub(p),.006);
+ for(const b of B){const p=b.m.position,h=b.home.set(Math.sin(t*b.fx+b.px)*HW,Math.sin(t*b.fy+b.py)*HH,b.z).clone();h.y+=Math.sin(t*b.sp+b.r*5)*.4;b.v.addScaledVector(h.sub(p),.006);
   const d=p.clone().sub(mouse);const dl=d.length();if(dl<2.6){b.v.addScaledVector(d.normalize(),.06*(2.6-dl))}
   for(const o of B){if(o===b)continue;const q=p.clone().sub(o.m.position),l=q.length(),mn=b.r+o.r;if(l<mn&&l>0)b.v.addScaledVector(q.normalize(),(mn-l)*.05)}
   b.v.multiplyScalar(.9);if(!red)p.add(b.v);b.m.rotation.x+=b.w.x;b.m.rotation.y+=b.w.y+.002;b.m.rotation.z+=b.w.z}

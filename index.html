@@ -1072,7 +1072,7 @@ const fitAll=()=>matchMedia('(max-width:900px)').matches?document.querySelectorA
 (document.fonts?document.fonts.ready:Promise.resolve()).then(fitAll);addEventListener('load',()=>{fitAll();setTimeout(fitAll,700)});
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,150)});
 /* warm-up music: two songs in order */
-const YV=['ut9knXb4MvY','72c9Yk4_uDE'];let ytP=null,ytI=0,ytL=false;
+const YV=['ut9knXb4MvY','z-WU8wN-pic'];let ytP=null,ytI=0,ytL=false;
 const ytMark=i=>{ytI=i;document.querySelectorAll('.sg').forEach((b,k)=>b.classList.toggle('on',k===i))};
 const ytFail=()=>{const c=document.getElementById('ytGo');c.style.display='';c.classList.add('err');c.querySelector('span').textContent='這首無法內嵌，按這裡到 YouTube 播放';c.onclick=()=>window.open('https://www.youtube.com/watch?v='+YV[ytI],'_blank','noopener')};
 const ytPlay=i=>{ytMark(i);const c=document.getElementById('ytGo');c.classList.remove('err');c.onclick=()=>ytPlay(ytI);

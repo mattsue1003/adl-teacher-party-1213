@@ -372,6 +372,55 @@ h3{font-size:clamp(24px,2.3vw,36px)}
 @keyframes wipe{0%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
 @media (prefers-reduced-motion:reduce){.fade[data-fx]>*{transform:none;filter:none}.s.wipe::after{animation:none}#intro{display:none}}
 
+
+/* ---- transitions: 8 styles ---- */
+#tx{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden;display:none}
+#tx.on{display:block}
+#tx i{position:absolute;display:block}
+#tx.wipe i{inset:0;animation:txWipe .85s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes txWipe{to{transform:translateX(-101%)}}
+#tx.iris i{inset:0;clip-path:circle(150% at var(--x,50%) var(--y,50%));animation:txIris .9s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes txIris{to{clip-path:circle(0% at var(--x,50%) var(--y,50%))}}
+#tx.blinds i{top:0;bottom:0;transform-origin:left;animation:txBlind .55s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes txBlind{to{transform:scaleX(0)}}
+#tx.pixels i,#tx.dots i{animation:txPix .45s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes txPix{to{transform:scale(0);opacity:.2}}
+#tx.dots i{border-radius:50%;transform:scale(1.6)}
+@keyframes txDot{to{transform:scale(0)}}
+#tx.dots i{animation-name:txDot}
+#tx.diag i{top:-20%;bottom:-20%;left:-30%;width:160%;transform:skewX(-22deg);animation:txDiag .9s cubic-bezier(.77,0,.18,1) forwards}
+@keyframes txDiag{to{transform:skewX(-22deg) translateX(-130%)}}
+#tx.shutter i{left:0;right:0;height:50.5%;animation:txShut .8s cubic-bezier(.77,0,.18,1) forwards}
+#tx.shutter i:first-child{top:0;--ty:-101%}#tx.shutter i:last-child{bottom:0;--ty:101%}
+@keyframes txShut{to{transform:translateY(var(--ty))}}
+#tx.glitch i{left:0;right:0;animation:txGl .6s steps(6,end) forwards}
+@keyframes txGl{0%{transform:none}30%{transform:translateX(var(--g1))}60%{transform:translateX(var(--g2))}100%{transform:translateX(var(--g3));opacity:0}}
+.s.glx{animation:glx .55s steps(5,end)}
+@keyframes glx{0%{filter:drop-shadow(6px 0 0 #ec6d56) drop-shadow(-6px 0 0 #24b7bc);transform:translateX(4px)}40%{filter:drop-shadow(-4px 0 0 #f9c059) drop-shadow(4px 0 0 #24b7bc);transform:translateX(-3px)}100%{filter:none;transform:none}}
+
+/* ---- headline text motion ---- */
+.tw .ch{display:inline-block;white-space:pre}
+.fade .twh{clip-path:inset(0 100% 0 0);filter:blur(8px);transition:clip-path 1s cubic-bezier(.7,0,.2,1) .2s,filter .9s .2s}.fade.in .twh{clip-path:inset(0 0 0 0);filter:none}
+.tw .ch.u{white-space:normal}
+.fade .tw .ch{opacity:0;transition:opacity .55s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),filter .6s;transition-delay:calc(var(--d,0)*1s + .2s)}
+.fade.in .tw .ch{opacity:1;transform:none;filter:none}
+.tw[data-tx=rise] .ch{transform:translateY(.55em);filter:blur(10px)}
+.tw[data-tx=flip]{perspective:900px}.tw[data-tx=flip] .ch{transform:rotateX(-95deg);transform-origin:50% 100%}
+.tw[data-tx=drop] .ch{transform:translateY(-.7em) scale(1.5);filter:blur(6px)}
+.tw[data-tx=type] .ch{transition:opacity 0s;transition-delay:calc(var(--d,0)*1.6s + .2s)}
+.tw[data-tx=decode] .ch{opacity:1!important;transition:none}
+.tw[data-tx=type]::after,.k.ty::after{content:"";display:inline-block;width:.08em;height:.9em;margin-left:.06em;vertical-align:-.08em;background:currentColor;opacity:0}
+.fade.in .tw[data-tx=type]::after{animation:caret .8s steps(1) 2.2s 4 both}
+.k.ty::after{width:2px;height:1em}
+.fade.in .k.ty::after{animation:caret .7s steps(1) 0s 3 both}
+@keyframes caret{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
+.k.ty .kc{opacity:0}.fade.in .k.ty .kc{opacity:1;transition:opacity 0s calc(var(--d,0)*1s + .05s)}
+h1 b,h2 b,.an b{background:linear-gradient(transparent 64%,color-mix(in srgb,var(--acc) 42%,transparent) 64%) no-repeat 0 0/0% 100%;transition:background-size .9s cubic-bezier(.7,0,.2,1) 1.1s}
+.fade.in h1 b,.fade.in h2 b,.fade.in .an b{background-size:100% 100%}
+.fade.in .tw b.kw .ch{animation:kwPop .7s cubic-bezier(.3,1.6,.5,1) 1.1s both}
+@keyframes kwPop{0%{transform:none}40%{transform:translateY(-.12em) scale(1.12)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){#tx{display:none!important}.fade .twh{clip-path:none!important;filter:none!important}.fade .tw .ch,.k.ty .kc{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.s.glx{animation:none}}
+
 /* ---- party deck ---- */
 .tl{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
 .tl>.card{container-type:size;cursor:pointer;border-top:10px solid var(--acc);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -918,12 +967,38 @@ h3{font-size:clamp(24px,2.3vw,36px)}
 <div class="notes" id="notes"></div>
 <div class="ov" id="ov"><h2 style="margin-bottom:24px">目錄</h2><div class="g" id="ovG"></div></div>
 
+<div id="tx"></div>
 <script>
 {
 const deck=document.getElementById('deck'),S=[...document.querySelectorAll('.s')],N=S.length;
 const barI=document.getElementById('barI'),cnt=document.getElementById('cnt'),notes=document.getElementById('notes');
 const FX=['zoom','rise','left','flip','right','blur','drop','tilt'],WC=['#ec6d56','#f9c059','#24b7bc'];
 S.forEach((s,i)=>{s.classList.add('fade');if(i)s.dataset.fx=FX[i%FX.length];s.style.setProperty('--wc',WC[i%3])});
+
+/* headline splitting */
+const TXT=['rise','decode','flip','type','drop'];
+const POOL='01愛迪樂ADLERS#%&*+<>/=?長照復能健康學習▲■●';
+const splitEl=(el,mode)=>{let n=0;const units=[];const h0=el.offsetHeight,orig=el.innerHTML;
+ const walk=node=>{[...node.childNodes].forEach(c=>{
+  if(c.nodeType===3){const parts=c.textContent.match(/[A-Za-z0-9][A-Za-z0-9.,%:+\-’']*|\s+|./g)||[];const f=document.createDocumentFragment();
+   parts.forEach(p=>{if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const sp=document.createElement('span');sp.className='ch'+(p.length>1?' u':'');sp.textContent=p;sp.dataset.f=p;f.appendChild(sp);units.push(sp)});c.replaceWith(f)}
+  else if(c.nodeType===1){if(c.tagName==='BR')return;if(c.tagName==='B'&&!c.children.length){c.classList.add('kw');walk(c)}else if(c.children.length||c.className){c.classList.add('ch','kw');units.push(c)}else walk(c)}})};
+ walk(el);el.classList.add('tw');el.dataset.tx=mode;if(h0&&el.offsetHeight>h0+2){el.innerHTML=orig;el.classList.remove('tw');el.classList.add('twh');return []}const step=mode==='type'?.045:.035;units.forEach((u,i)=>u.style.setProperty('--d',(i*step).toFixed(3)));return units};
+const HL=[];
+const doSplit=()=>{S.forEach((s,i)=>{const hs=s.querySelectorAll(':scope>h1,:scope>h2,:scope>div>h2,.wtop h2,.aw .an');hs.forEach(h=>{if(h.closest('#game'))return;const mode=TXT[i%TXT.length];HL.push({s,h,u:splitEl(h,mode),mode})});
+ const k=s.querySelector(':scope>.k,:scope>div>.k');if(k&&!k.children.length){const t=k.textContent;k.textContent='';const w=document.createElement('span');[...t].forEach((c,j)=>{const sp=document.createElement('span');sp.className='kc';sp.textContent=c;sp.style.setProperty('--d',(j*.028).toFixed(3));w.appendChild(sp)});k.appendChild(w);k.classList.add('ty')}});};(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(()=>requestAnimationFrame(doSplit));
+const decode=s=>{HL.filter(o=>o.s===s&&o.mode==='decode').forEach(o=>{const us=o.u.filter(u=>u.isConnected&&!u.classList.contains('kw')&&u.dataset.f);let f=0;const tot=26;
+ const it=setInterval(()=>{f++;us.forEach((u,j)=>{const lock=f>tot*(j+1)/(us.length+1)+4;u.textContent=lock?u.dataset.f:[...u.dataset.f].map(()=>POOL[Math.random()*POOL.length|0]).join('')});if(f>tot+6){clearInterval(it);us.forEach(u=>u.textContent=u.dataset.f)}},38)})};
+/* transitions */
+const TX=['wipe','iris','blinds','pixels','diag','shutter','glitch','dots'],COL=['#ec6d56','#f9c059','#24b7bc'],txEl=document.getElementById('tx');let txT=null;
+const runTx=(i,dir)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const type=TX[i%TX.length],main=COL[i%3];let h='';
+ const W=innerWidth,H=innerHeight;
+ if(type==='wipe'||type==='iris'||type==='diag')h='<i style="background:'+main+'"></i>';
+ else if(type==='shutter')h='<i style="background:'+main+'"></i><i style="background:'+COL[(i+1)%3]+'"></i>';
+ else if(type==='blinds'){const n=10;for(let k=0;k<n;k++){const j=dir>0?k:n-1-k;h+='<i style="left:'+(k*100/n)+'%;width:'+(100/n+.2)+'%;background:'+COL[(i+k)%3]+';animation-delay:'+(j*.045).toFixed(3)+'s;transform-origin:'+(dir>0?'left':'right')+'"></i>'}}
+ else if(type==='glitch'){const n=9;for(let k=0;k<n;k++){const r=()=>((Math.random()*2-1)*W*.6|0)+'px';h+='<i style="top:'+(k*100/n)+'%;height:'+(100/n+.3)+'%;background:'+COL[(i+k)%3]+';--g1:'+r()+';--g2:'+r()+';--g3:'+(dir>0?'-':'')+W+'px"></i>'}S[i].classList.remove('glx');void S[i].offsetWidth;S[i].classList.add('glx')}
+ else{const c=type==='dots'?Math.ceil(W/110):Math.ceil(W/90),r=Math.ceil(H/(W/c)),cw=100/c,ch=100/r;for(let y=0;y<r;y++)for(let x=0;x<c;x++){const d=type==='dots'?Math.hypot(x-c/2,y-r/2)/Math.hypot(c/2,r/2)*.5:Math.random()*.45;h+='<i style="left:'+(x*cw)+'%;top:'+(y*ch)+'%;width:'+(cw+.15)+'%;height:'+(ch+.15)+'%;background:'+(type==='dots'?main:COL[(x+y*2+i)%3])+';animation-delay:'+d.toFixed(3)+'s"></i>'}}
+ txEl.className='on '+type;txEl.style.setProperty('--x',(dir>0?65:35)+'%');txEl.innerHTML=h;clearTimeout(txT);txT=setTimeout(()=>{txEl.className='';txEl.innerHTML=''},1300)};
 let lastI=-1;
 let cur=0;
 const go=i=>{i=Math.max(0,Math.min(N-1,i));S[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};
@@ -931,7 +1006,7 @@ const setCur=i=>{cur=i;barI.style.width=((i+1)/N*100)+'%';cnt.textContent=(i+1)+
  document.body.classList.toggle('on-dark',S[i].classList.contains('dark')||(S[i].classList.contains('blue')&&S[i].dataset.c!=='y'));
  if(S[i].id==='sKahoot'&&window.gameOpen)window.gameOpen();
  if(S[i].id!=='sWarm'&&ytP&&ytP.pauseVideo)try{ytP.pauseVideo()}catch(e){}
- if(lastI!==i){const prev=lastI;lastI=i;if(prev>=0){S[i].classList.remove('wipe');void S[i].offsetWidth;S[i].classList.add('wipe');setTimeout(()=>S[prev]!==S[cur]&&S[prev].classList.remove('in'),700)}}
+ if(lastI!==i){const prev=lastI;lastI=i;if(prev>=0){runTx(i,i>prev?1:-1);setTimeout(()=>S[prev]!==S[cur]&&S[prev].classList.remove('in'),700)}setTimeout(()=>decode(S[i]),200)}
  S[i].classList.add('in');notes.innerHTML='<b>'+(i+1)+'｜'+S[i].dataset.t+'</b>　'+(S[i].dataset.n||'');
   if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1));
 };

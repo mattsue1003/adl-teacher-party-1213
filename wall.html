@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>愛迪樂塗鴉牆</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#2a2828;--mut:#6b6868;--co:#ec6d56;--coI:#c94a33;--ye:#f9c059;--yeI:#a86e00;--te:#24b7bc;--teI:#0f8589;--bg:#f6f4f0;--line:#e6e1da;--f:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;min-height:100dvh}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--co)}.dots i:nth-child(2){background:var(--ye)}.dots i:nth-child(3){background:var(--te)}
+.st{margin-left:auto;font-size:13px;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:6px}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:#c9c3bb}.st.ok::before{background:#2fb36b}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#ece8e3;border-radius:999px;padding:5px;margin:16px 0 18px;position:sticky;top:8px;z-index:5}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:11px;font-weight:900;font-size:17px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff}
+h1{font-size:32px;line-height:1.15;letter-spacing:-.02em;font-weight:900}
+.lead{color:var(--mut);font-size:16px;margin:8px 0 16px;line-height:1.55}
+label{display:block;font-weight:900;font-size:18px;line-height:1.4;margin:18px 0 8px}
+label b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:15px;margin-right:6px;vertical-align:2px}
+.q1 b{background:var(--te)}.q2 b{background:var(--ye);color:var(--ink)}.q3 b{background:var(--co)}
+input,textarea{width:100%;border:2px solid var(--line);background:#fff;border-radius:16px;padding:13px 15px;font-size:17px;outline:0;line-height:1.5}
+input:focus,textarea:focus{border-color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.ex{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.5}.ex u{text-decoration:none;font-weight:800;color:var(--ink)}
+.exbox{background:#fff;border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.6;color:var(--mut)}
+.exbox strong{color:var(--ink);display:block;margin-bottom:4px}
+.btn{display:block;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:20px;padding:17px;margin-top:22px;cursor:pointer}
+.btn:disabled{opacity:.45}
+.btn.s{background:#ece8e3;color:var(--ink);font-size:17px;padding:14px;margin-top:12px}
+.err{color:var(--coI);font-weight:800;min-height:1.4em;margin-top:10px;font-size:15px}
+.done{background:#fff;border-radius:22px;padding:22px;text-align:center;margin-bottom:14px}
+.done b{display:block;font-size:24px;margin-bottom:6px}
+.done span{color:var(--mut)}
+.wall{columns:2 160px;column-gap:10px}
+.wc{break-inside:avoid;background:#fff;border-radius:18px;padding:13px 14px;margin:0 0 10px;cursor:pointer;border-top:6px solid var(--te);font-size:14px;line-height:1.45;animation:pop .4s ease}
+.wc:nth-child(3n+2){border-color:var(--ye)}.wc:nth-child(3n){border-color:var(--co)}
+.wc h4{font-size:16px;margin-bottom:6px;font-weight:900}
+.wc p{margin:4px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wc p i{font-style:normal;font-weight:900;margin-right:4px}
+.wc.me{box-shadow:0 0 0 3px var(--ink)}
+.n1{color:var(--teI)}.n2{color:var(--yeI)}.n3{color:var(--coI)}
+.empty{text-align:center;color:var(--mut);padding:40px 0;font-weight:700}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+#zm{position:fixed;inset:0;background:#2a2828d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+#zm.on{display:flex}
+#zm .in{background:#fff;border-radius:24px;padding:24px 22px;max-width:560px;width:100%;max-height:90dvh;overflow:auto;border-top:10px solid var(--te)}
+#zm h3{font-size:24px;font-weight:900;margin-bottom:10px}
+#zm .qa{margin:14px 0}#zm .qa small{display:block;font-weight:900;font-size:14px;margin-bottom:4px}#zm .qa div{font-size:20px;line-height:1.55;font-weight:600;white-space:pre-wrap}
+#zm .x{margin-top:16px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span class="dots"><i></i><i></i><i></i></span>愛迪樂塗鴉牆<span class="st" id="st">連線中</span></div>
+ <div class="tabs"><button id="tW" class="on">寫下我的</button><button id="tV">看大家的（<span id="cnt">0</span>）</button></div>
+
+ <section id="pW">
+  <div id="doneBox" class="done hide"><b>已貼上塗鴉牆，謝謝你！</b><span>可以到「看大家的」看看別人寫了什麼。</span></div>
+  <h1>寫下你的期待</h1>
+  <p class="lead">可以匿名，暱稱隨你取。三題想到什麼寫什麼，一句話也可以。</p>
+  <div class="exbox"><strong>範例</strong>1. 想多認識一些人和 AI 的應用<br>2. 希望有個教案資料庫的總覽<br>3. 希望讓自己的課程更多元、融入科技；在不用科技的時候，也能更了解長輩的需求，提供更溫暖的互動</div>
+  <label for="nk">暱稱（可不填）</label>
+  <input id="nk" maxlength="16" placeholder="例：動動老師、匿名的 OT" autocomplete="off">
+  <label class="q1" for="a1"><b>1</b>對今天的活動有什麼樣的期待？</label>
+  <textarea id="a1" maxlength="200" placeholder="例：想多認識一些人和 AI 的應用"></textarea>
+  <label class="q2" for="a2"><b>2</b>對明年愛迪樂團隊有什麼需求、希望我們能做到什麼？</label>
+  <textarea id="a2" maxlength="200" placeholder="例：希望有個教案資料庫的總覽"></textarea>
+  <label class="q3" for="a3"><b>3</b>對自己有什麼樣的期待和期許？</label>
+  <textarea id="a3" maxlength="200" placeholder="例：希望讓課程更多元、融入科技，也更了解長輩的需求"></textarea>
+  <button class="btn" id="go">貼上塗鴉牆</button>
+  <div class="err" id="err"></div>
+ </section>
+
+ <section id="pV" class="hide">
+  <div class="wall" id="wall"></div>
+  <div class="empty hide" id="emp">還沒有人貼，當第一個吧！</div>
+ </section>
+</div>
+<div id="zm"><div class="in" id="zmIn"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const P=new URLSearchParams(location.search),W=(P.get('w')||'').replace(/[^a-z0-9]/gi,'').slice(0,12);
+const BROK=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+let bi=Math.min(+P.get('b')||0,BROK.length-1);
+const base='adlw/'+W+'/';
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS='adlw-'+W;let me={};try{me=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
+me.mine=me.mine||[];me.pend=me.pend||[];
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(me))}catch(e){}};
+let list=[],got=false,mq=null;
+if(me.nk)$('#nk').value=me.nk;
+if(!W){$('#err').textContent='連結不完整，請重新掃描大螢幕上的 QR Code。';$('#go').disabled=true}
+/* tabs */
+const tab=v=>{$('#tW').classList.toggle('on',!v);$('#tV').classList.toggle('on',v);$('#pW').classList.toggle('hide',v);$('#pV').classList.toggle('hide',!v);scrollTo({top:0})};
+$('#tW').onclick=()=>tab(false);$('#tV').onclick=()=>tab(true);
+/* render */
+const card=(x,i)=>'<div class="wc'+(me.mine.includes(x.id)?' me':'')+'" data-i="'+i+'"><h4>'+esc(x.n||'匿名')+'</h4>'+x.a.map((t,k)=>t?'<p><i class="n'+(k+1)+'">'+(k+1)+'</i>'+esc(t)+'</p>':'').join('')+'</div>';
+const render=()=>{const L=list.concat(me.pend.filter(p=>!list.some(x=>x.id===p.id))).reverse();$('#cnt').textContent=L.length;$('#wall').innerHTML=L.map(card).join('');$('#emp').classList.toggle('hide',L.length>0);
+ $('#wall').querySelectorAll('.wc').forEach(e=>e.onclick=()=>zoom(L[+e.dataset.i]))};
+const Q=['對今天的活動有什麼樣的期待？','對明年愛迪樂團隊有什麼需求？','對自己有什麼樣的期待和期許？'],C=['n1','n2','n3'];
+const zoom=x=>{$('#zmIn').innerHTML='<h3>'+esc(x.n||'匿名')+'</h3>'+x.a.map((t,k)=>t?'<div class="qa"><small class="'+C[k]+'">'+(k+1)+'. '+Q[k]+'</small><div>'+esc(t)+'</div></div>':'').join('')+'<button class="btn s x">關閉</button>';$('#zm').classList.add('on')};
+$('#zm').onclick=e=>{if(e.target.id==='zm'||e.target.classList.contains('x'))$('#zm').classList.remove('on')};
+/* mqtt */
+const pub=(t,o)=>{if(mq&&mq.connected)mq.publish(base+t,JSON.stringify(o),{qos:1})};
+const flush=()=>{me.pend=me.pend.filter(p=>!list.some(x=>x.id===p.id));save();me.pend.forEach(p=>pub('post',p))};
+const conn=i=>{bi=i;const c=mqtt.connect(BROK[i],{clientId:'adlw'+Math.random().toString(36).slice(2,10),reconnectPeriod:3000,connectTimeout:6000,keepalive:30});mq=c;let ok=false;
+ const to=setTimeout(()=>{if(!ok&&i+1<BROK.length){c.end(true);conn(i+1)}},7000);
+ c.on('connect',()=>{ok=true;clearTimeout(to);$('#st').textContent='已連線';$('#st').classList.add('ok');c.subscribe(base+'list',{qos:1});pub('hello',{});flush()});
+ c.on('close',()=>{$('#st').textContent='重新連線中';$('#st').classList.remove('ok')});
+ c.on('message',(t,m)=>{let o;try{o=JSON.parse(m.toString())}catch(e){return}if(t===base+'list'&&Array.isArray(o.posts)){list=o.posts;got=true;render();
+  const was=me.pend.length;flush();if(was&&!me.pend.length){$('#err').textContent=''}}});
+};
+if(W&&window.mqtt)conn(bi);else if(W)$('#err').textContent='需要網路才能使用，請確認連線後重新整理。';
+setInterval(()=>{if(!got)pub('hello',{});flush()},3000);
+/* submit */
+$('#go').onclick=()=>{const a=['#a1','#a2','#a3'].map(s=>$(s).value.trim().slice(0,200));if(!a.some(Boolean)){$('#err').textContent='至少寫一題喔。';return}
+ const n=$('#nk').value.trim().slice(0,16);me.nk=n;const p={id:Math.random().toString(36).slice(2,10)+Date.now().toString(36),n:n||'匿名',a,t:Date.now()};
+ me.mine.push(p.id);me.pend.push(p);save();pub('post',p);
+ ['#a1','#a2','#a3'].forEach(s=>$(s).value='');$('#err').textContent='';$('#doneBox').classList.remove('hide');
+ render();tab(true)};
+render();
+})();
+</script>
+</body>
+</html>
